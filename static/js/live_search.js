@@ -4,13 +4,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!input) return;
 
-    // Suggestion box
+    // Create suggestion box
     const suggestionBox = document.createElement("div");
     suggestionBox.className = "search-suggestions";
     input.parentElement.appendChild(suggestionBox);
 
+    let debounceTimer;
+
     input.addEventListener("keyup", function () {
         const query = this.value.trim();
+
+        clearTimeout(debounceTimer);
 
         if (query.length < 2) {
             suggestionBox.innerHTML = "";
@@ -18,35 +22,46 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        fetch(`/search-suggestions/?q=${query}`)
-            .then(res => res.json())
-            .then(data => {
-                suggestionBox.innerHTML = "";
+        // Debounce: wait 300ms before fetching
+        debounceTimer = setTimeout(() => {
+            fetch(`/search-suggestions/?q=${encodeURIComponent(query)}`)
+                .then(res => res.json())
+                .then(data => {
+                    suggestionBox.innerHTML = "";
 
-                if (data.length === 0) {
-                    suggestionBox.style.display = "none";
-                    return;
-                }
-
-                data.forEach(item => {
-                    const div = document.createElement("div");
-                    div.className = "suggestion-item";
-                    div.innerText = item;
-
-                    div.onclick = () => {
-                        input.value = item;
-                        suggestionBox.innerHTML = "";
+                    if (data.length === 0) {
                         suggestionBox.style.display = "none";
-                    };
+                        return;
+                    }
 
-                    suggestionBox.appendChild(div);
+                    data.forEach(item => {
+                        const div = document.createElement("div");
+                        div.className = "suggestion-item";
+                        div.innerText = item;
+
+                        div.onclick = () => {
+                            input.value = item;
+                            suggestionBox.innerHTML = "";
+                            suggestionBox.style.display = "none";
+                            // Submit the parent form
+                            input.closest("form").submit();
+                        };
+
+                        suggestionBox.appendChild(div);
+                    });
+
+                    suggestionBox.style.display = "block";
+                })
+                .catch(() => {
+                    suggestionBox.style.display = "none";
                 });
-
-                suggestionBox.style.display = "block";
-            });
+        }, 300);
     });
 
-    document.addEventListener("click", () => {
-        suggestionBox.style.display = "none";
+    // Close on outside click
+    document.addEventListener("click", (e) => {
+        if (!input.contains(e.target) && !suggestionBox.contains(e.target)) {
+            suggestionBox.style.display = "none";
+        }
     });
 });

@@ -1,88 +1,142 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Compare Cars{% endblock %}
+{% block title %}Compare Cars | Car Wale{% endblock %}
 
 {% block content %}
-<div class="container py-5">
 
-<h3 class="fw-bold text-center mb-4">🚗 Compare Cars</h3>
-
-<form method="get" class="row g-3 justify-content-center mb-4">
-
-  <div class="col-md-4">
-    <select name="car1" class="form-select">
-      <option value="">Select Car 1</option>
-      {% for car in cars %}
-      <option value="{{ car.id }}">{{ car.name }}</option>
-      {% endfor %}
-    </select>
-  </div>
-
-  <div class="col-md-4">
-    <select name="car2" class="form-select">
-      <option value="">Select Car 2</option>
-      {% for car in cars %}
-      <option value="{{ car.id }}">{{ car.name }}</option>
-      {% endfor %}
-    </select>
-  </div>
-
-  <div class="col-md-2">
-    <button class="btn btn-primary w-100">Compare</button>
-  </div>
-
-</form>
-
-{% if car1 and car2 %}
-<div class="table-responsive">
-<table class="table table-bordered text-center">
-  <tr>
-    <th>Feature</th>
-    <th>{{ car1.name }}</th>
-    <th>{{ car2.name }}</th>
-  </tr>
-  <tr>
-    <th>Price</th>
-    <td>₹ {{ car1.price }}</td>
-    <td>₹ {{ car2.price }}</td>
-  </tr>
-  <tr>
-    <th>Fuel</th>
-    <td>
-      {% for f in car1.fuel_types.all %}
-        {{ f.name }}{% if not forloop.last %}, {% endif %}
-      {% endfor %}
-    </td>
-    <td>
-      {% for f in car2.fuel_types.all %}
-        {{ f.name }}{% if not forloop.last %}, {% endif %}
-      {% endfor %}
-    </td>
-  </tr>
-  <tr>
-    <th>Transmission</th>
-    <td>{{ car1.transmission }}</td>
-    <td>{{ car2.transmission }}</td>
-  </tr>
-  <tr>
-    <th>Mileage</th>
-    <td>{{ car1.mileage }}</td>
-    <td>{{ car2.mileage }}</td>
-  </tr>
-  <tr>
-    <th>Seating</th>
-    <td>{{ car1.seating }}</td>
-    <td>{{ car2.seating }}</td>
-  </tr>
-  <tr>
-    <th>Rating</th>
-    <td>⭐ {{ car1.rating }}</td>
-    <td>⭐ {{ car2.rating }}</td>
-  </tr>
-</table>
+<div class="page-header" style="padding-top: 24px;">
+  <h3><i class="bi bi-arrow-left-right me-2"></i> Compare Cars</h3>
+  <p>Select two cars to compare specifications side by side</p>
 </div>
-{% endif %}
+
+<div class="container pb-5">
+
+  <!-- Selection Form -->
+  <form method="get" class="row g-3 justify-content-center mb-5">
+    <div class="col-md-4">
+      <label class="form-label fw-semibold" style="font-size: 0.875rem; color: var(--dark-600);">Car 1</label>
+      <select name="car1" class="form-select" style="border-radius: var(--radius-md); padding: 12px 16px;">
+        <option value="">Select Car 1</option>
+        {% for car in cars %}
+        <option value="{{ car.id }}" {% if car1 and car.id == car1.id %}selected{% endif %}>
+          {{ car.brand.name }} — {{ car.name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label fw-semibold" style="font-size: 0.875rem; color: var(--dark-600);">Car 2</label>
+      <select name="car2" class="form-select" style="border-radius: var(--radius-md); padding: 12px 16px;">
+        <option value="">Select Car 2</option>
+        {% for car in cars %}
+        <option value="{{ car.id }}" {% if car2 and car.id == car2.id %}selected{% endif %}>
+          {{ car.brand.name }} — {{ car.name }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end">
+      <button class="btn gradient-btn w-100">
+        <i class="bi bi-arrow-left-right me-1"></i> Compare
+      </button>
+    </div>
+  </form>
+
+  {% if car1 and car2 %}
+  <!-- Comparison Table -->
+  <div class="compare-table fade-in">
+    <div class="table-responsive">
+      <table class="table text-center align-middle mb-0">
+
+        <thead>
+          <tr>
+            <th style="width: 25%;">Feature</th>
+            <th style="width: 37.5%;">
+              {% if car1.image %}
+              <img src="{{ car1.image.url }}" style="height: 100px; border-radius: 10px; margin-bottom: 8px;" alt="{{ car1.name }}"><br>
+              {% endif %}
+              <strong>{{ car1.name }}</strong>
+            </th>
+            <th style="width: 37.5%;">
+              {% if car2.image %}
+              <img src="{{ car2.image.url }}" style="height: 100px; border-radius: 10px; margin-bottom: 8px;" alt="{{ car2.name }}"><br>
+              {% endif %}
+              <strong>{{ car2.name }}</strong>
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <th>Brand</th>
+            <td>{{ car1.brand.name }}</td>
+            <td>{{ car2.brand.name }}</td>
+          </tr>
+          <tr>
+            <th>Price</th>
+            <td><strong style="color: var(--primary);">₹ {{ car1.price|floatformat:0 }}</strong></td>
+            <td><strong style="color: var(--primary);">₹ {{ car2.price|floatformat:0 }}</strong></td>
+          </tr>
+          <tr>
+            <th>Fuel Type</th>
+            <td>
+              {% for f in car1.fuel_types.all %}
+                {{ f.name }}{% if not forloop.last %}, {% endif %}
+              {% endfor %}
+            </td>
+            <td>
+              {% for f in car2.fuel_types.all %}
+                {{ f.name }}{% if not forloop.last %}, {% endif %}
+              {% endfor %}
+            </td>
+          </tr>
+          <tr>
+            <th>Transmission</th>
+            <td>{{ car1.transmission }}</td>
+            <td>{{ car2.transmission }}</td>
+          </tr>
+          <tr>
+            <th>Mileage</th>
+            <td>{{ car1.mileage }}</td>
+            <td>{{ car2.mileage }}</td>
+          </tr>
+          <tr>
+            <th>Seating</th>
+            <td>{{ car1.seating }} Seater</td>
+            <td>{{ car2.seating }} Seater</td>
+          </tr>
+          {% if car1.engine or car2.engine %}
+          <tr>
+            <th>Engine</th>
+            <td>{{ car1.engine|default:"—" }}</td>
+            <td>{{ car2.engine|default:"—" }}</td>
+          </tr>
+          {% endif %}
+          {% if car1.body_type or car2.body_type %}
+          <tr>
+            <th>Body Type</th>
+            <td>{{ car1.body_type|default:"—" }}</td>
+            <td>{{ car2.body_type|default:"—" }}</td>
+          </tr>
+          {% endif %}
+          <tr>
+            <th>Rating</th>
+            <td>
+              <span style="color: #f59e0b;">★</span> {{ car1.rating|floatformat:1 }} / 5
+            </td>
+            <td>
+              <span style="color: #f59e0b;">★</span> {{ car2.rating|floatformat:1 }} / 5
+            </td>
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+  {% endif %}
 
 </div>
 {% endblock %}

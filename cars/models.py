@@ -93,27 +93,6 @@ class TestDrive(models.Model):
         ('4-6', '4 PM - 6 PM'),
     ]
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    name = models.CharField(max_length=100)
-    phone = models.CharField(max_length=15)
-    car = models.ForeignKey(Car, on_delete=models.CASCADE)
-    preferred_date = models.DateField()
-    preferred_slot = models.CharField(max_length=10, choices=SLOT_CHOICES)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"{self.name} - {self.car.name}"
-
-
-class TestDrive(models.Model):
-
-    SLOT_CHOICES = [
-        ('10-12', '10 AM - 12 PM'),
-        ('12-2', '12 PM - 2 PM'),
-        ('2-4', '2 PM - 4 PM'),
-        ('4-6', '4 PM - 6 PM'),
-    ]
-
     STATUS_CHOICES = [
         ('Pending', 'Pending'),
         ('Approved', 'Approved'),

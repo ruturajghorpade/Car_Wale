@@ -1,64 +1,86 @@
 {% extends 'base.html' %}
 
-{% block title %}My Test Drives{% endblock %}
+{% block title %}My Test Drives | Car Wale{% endblock %}
 
 {% block content %}
-<div class="container mt-5 mb-5">
 
-  <h3 class="text-center mb-4">🚗 My Test Drives</h3>
+<div class="page-header">
+  <h3><i class="bi bi-car-front me-2"></i> My Test Drives</h3>
+  <p>Track your test drive bookings and their status</p>
+</div>
 
-  <div class="table-responsive">
-    <table class="table table-bordered text-center align-middle">
-      <thead class="table-light">
-        <tr>
-          <th>Car</th>
-          <th>Date</th>
-          <th>Slot</th>
-          <th>Status</th>
-          <th>Action</th>
-        </tr>
-      </thead>
+<div class="container pb-5">
 
-      <tbody>
-        {% for drive in drives %}
-        <tr>
-          <td>{{ drive.car.name }}</td>
-          <td>{{ drive.preferred_date }}</td>
-          <td>{{ drive.preferred_slot }}</td>
+  <div class="modern-table fade-in">
+    <div class="table-responsive">
+      <table class="table text-center align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Car</th>
+            <th>Date</th>
+            <th>Time Slot</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
 
-          <td>
-            {% if drive.status == "Approved" %}
-              <span class="badge bg-success">Approved</span>
-            {% elif drive.status == "Rejected" %}
-              <span class="badge bg-danger">Rejected</span>
-            {% elif drive.status == "Cancelled" %}
-              <span class="badge bg-secondary">Cancelled</span>
-            {% else %}
-              <span class="badge bg-warning text-dark">Pending</span>
-            {% endif %}
-          </td>
+        <tbody>
+          {% for drive in drives %}
+          <tr>
+            <td class="fw-semibold">{{ drive.car.name }}</td>
+            <td>{{ drive.preferred_date|date:"d M Y" }}</td>
+            <td>{{ drive.get_preferred_slot_display }}</td>
 
-          <td>
-            {% if drive.status == "Pending" %}
-              <a href="{% url 'cancel_test_drive' drive.id %}"
-                 class="btn btn-sm btn-outline-danger"
-                 onclick="return confirm('Are you sure you want to cancel this test drive?');">
-                Cancel
-              </a>
-            {% else %}
-              —
-            {% endif %}
-          </td>
-        </tr>
-        {% empty %}
-        <tr>
-          <td colspan="5" class="text-muted">
-            No test drives booked 🚘
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+            <td>
+              {% if drive.status == "Approved" %}
+                <span class="status-badge status-approved">
+                  <i class="bi bi-check-circle me-1"></i> Approved
+                </span>
+              {% elif drive.status == "Rejected" %}
+                <span class="status-badge status-rejected">
+                  <i class="bi bi-x-circle me-1"></i> Rejected
+                </span>
+              {% elif drive.status == "Cancelled" %}
+                <span class="status-badge status-cancelled">
+                  <i class="bi bi-dash-circle me-1"></i> Cancelled
+                </span>
+              {% else %}
+                <span class="status-badge status-pending">
+                  <i class="bi bi-clock me-1"></i> Pending
+                </span>
+              {% endif %}
+            </td>
+
+            <td>
+              {% if drive.status == "Pending" %}
+                <a href="{% url 'cancel_test_drive' drive.id %}"
+                   class="btn btn-outline-danger btn-sm"
+                   style="border-radius: 8px; font-size: 0.8rem;"
+                   onclick="return confirm('Are you sure you want to cancel this test drive?');">
+                  <i class="bi bi-x-lg me-1"></i> Cancel
+                </a>
+              {% else %}
+                <span style="color: var(--gray-light);">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5">
+              <div class="empty-state" style="padding: 40px 20px;">
+                <div class="empty-icon">🚗</div>
+                <h5>No Test Drives Booked</h5>
+                <p>Book a test drive to experience your dream car.</p>
+                <a href="{% url 'test_drive' %}" class="btn gradient-btn btn-sm mt-2">
+                  <i class="bi bi-car-front me-1"></i> Book Test Drive
+                </a>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 
 </div>

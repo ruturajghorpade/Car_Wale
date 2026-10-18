@@ -1,69 +1,71 @@
 {% load static %}
 
-<nav class="navbar navbar-expand-lg fixed-top navbar-light bg-white shadow-sm navbar-blur">
-  <div class="container-fluid px-lg-4">
+<nav class="navbar navbar-expand-lg fixed-top navbar-custom">
+  <div class="container">
 
     <!-- ================= BRAND ================= -->
-    <a class="navbar-brand fw-bold d-flex align-items-center gap-2"
-       href="{% url 'home' %}">
-      <img src="{% static 'images/logo.svg' %}" alt="Car Hub" width="120">
+    <a class="navbar-brand" href="{% url 'home' %}">
+      <img src="{% static 'images/logo.svg' %}" alt="Car Wale" width="120">
     </a>
 
     <!-- TOGGLER -->
-    <button class="navbar-toggler" type="button"
+    <button class="navbar-toggler border-0" type="button"
             data-bs-toggle="collapse"
-            data-bs-target="#navbarNav">
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navbarNav">
 
       <!-- ================= LEFT MENU ================= -->
-      <ul class="navbar-nav me-lg-4 gap-lg-3 align-items-lg-center">
+      <ul class="navbar-nav me-lg-4 gap-lg-1 align-items-lg-center">
         <li class="nav-item">
-          <a class="nav-link fw-semibold {% if request.path == '/' %}active{% endif %}"
+          <a class="nav-link {% if request.path == '/' %}active{% endif %}"
              href="{% url 'home' %}">
-            Home
+            <i class="bi bi-house-door me-1"></i> Home
           </a>
         </li>
 
         <li class="nav-item">
-          <a class="nav-link fw-semibold {% if 'compare' in request.path %}active{% endif %}"
+          <a class="nav-link {% if 'compare' in request.path %}active{% endif %}"
              href="{% url 'compare_cars' %}">
-            Compare
+            <i class="bi bi-arrow-left-right me-1"></i> Compare
           </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link fw-semibold {% if 'about' in request.path %}active{% endif %}"
-              href="{% url 'about' %}">
-              About
-        </a>
-</li>
 
+        <li class="nav-item">
+          <a class="nav-link {% if 'about' in request.path %}active{% endif %}"
+             href="{% url 'about' %}">
+            <i class="bi bi-info-circle me-1"></i> About
+          </a>
+        </li>
       </ul>
 
       <!-- ================= CENTER SEARCH ================= -->
       <form method="get"
             action="{% url 'home' %}"
-            class="d-flex mx-lg-auto position-relative"
-            style="max-width:360px;width:100%;">
+            class="d-flex mx-lg-auto navbar-search position-relative">
+        <i class="bi bi-search search-icon"></i>
         <input type="search"
                name="search"
                value="{{ request.GET.search }}"
-               class="form-control rounded-pill ps-5"
-               placeholder="Search cars...">
-        <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+               class="form-control search-input"
+               placeholder="Search cars..."
+               autocomplete="off">
       </form>
 
       <!-- ================= RIGHT SIDE ================= -->
-      <div class="d-flex align-items-center gap-2 ms-lg-4">
+      <div class="d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0 flex-wrap">
 
         <!-- ⛽ FUEL FILTER -->
         <form method="get" action="{% url 'home' %}">
           <select name="fuel"
-                  class="form-select form-select-sm rounded-pill"
+                  class="form-select nav-filter-select"
                   onchange="this.form.submit()">
-            <option value="">Fuel</option>
+            <option value="">⛽ Fuel</option>
             <option value="Petrol" {% if request.GET.fuel == "Petrol" %}selected{% endif %}>Petrol</option>
             <option value="Diesel" {% if request.GET.fuel == "Diesel" %}selected{% endif %}>Diesel</option>
             <option value="CNG" {% if request.GET.fuel == "CNG" %}selected{% endif %}>CNG</option>
@@ -74,17 +76,17 @@
         <!-- 🔽 SORT -->
         <form method="get" action="{% url 'home' %}">
           <select name="sort"
-                  class="form-select form-select-sm rounded-pill"
+                  class="form-select nav-filter-select"
                   onchange="this.form.submit()">
-            <option value="">Sort</option>
+            <option value="">↕️ Sort</option>
             <option value="price_low" {% if request.GET.sort == "price_low" %}selected{% endif %}>
-              Price ↑
+              Price: Low → High
             </option>
             <option value="price_high" {% if request.GET.sort == "price_high" %}selected{% endif %}>
-              Price ↓
+              Price: High → Low
             </option>
             <option value="rating" {% if request.GET.sort == "rating" %}selected{% endif %}>
-              Rating
+              Top Rated
             </option>
           </select>
         </form>
@@ -93,75 +95,90 @@
 
         <!-- 🚗 TEST DRIVE BUTTON -->
         <a href="{% url 'test_drive' %}"
-             class="btn btn-theme btn-sm rounded-pill">
-           🚗 Test Drive
+           class="btn btn-nav-primary">
+           <i class="bi bi-car-front me-1"></i> Test Drive
         </a>
 
         <!-- ❤️ WISHLIST -->
         <a href="{% url 'wishlist' %}"
-           class="btn btn-light rounded-circle"
+           class="btn btn-icon"
            title="Wishlist">
-          <i class="bi bi-heart-fill text-danger"></i>
+          <i class="bi bi-heart-fill"></i>
         </a>
 
         <!-- 👤 PROFILE DROPDOWN -->
         <div class="dropdown">
-          <button class="btn btn-light rounded-circle dropdown-toggle"
-                  data-bs-toggle="dropdown">
+          <button class="btn btn-icon dropdown-toggle"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false">
             <i class="bi bi-person-circle fs-5"></i>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end shadow rounded-4 p-2">
+          <ul class="dropdown-menu dropdown-menu-end">
 
-             <li class="dropdown-header text-center fw-bold">
-                  {{ user.username }}
-              </li>
+            <li class="dropdown-header text-center">
+              <strong>{{ user.username }}</strong>
+            </li>
 
-              <li><hr class="dropdown-divider"></li>
+            <li><hr class="dropdown-divider"></li>
 
-              <li>
+            <li>
               <a class="dropdown-item d-flex align-items-center gap-2"
-                  href="{% url 'profile' %}">
-              <i class="bi bi-person"></i> Profile
+                 href="{% url 'profile' %}">
+                <i class="bi bi-person"></i> Profile
               </a>
-              </li>
+            </li>
 
-  <!-- 🚗 MY TEST DRIVES (ADDED) -->
-              <li>
+            <li>
               <a class="dropdown-item d-flex align-items-center gap-2"
-                href="{% url 'my_test_drives' %}">
-              <i class="bi bi-car-front"></i> My Test Drives
+                 href="{% url 'my_test_drives' %}">
+                <i class="bi bi-car-front"></i> My Test Drives
               </a>
-          </li>
+            </li>
 
-        <li>
-            <a class="dropdown-item d-flex align-items-center gap-2"
-              href="{% url 'privacy_settings' %}">
-          <i class="bi bi-shield-lock"></i> Privacy Settings
-        </a>
-      </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center gap-2"
+                 href="{% url 'privacy_settings' %}">
+                <i class="bi bi-gear"></i> Settings
+              </a>
+            </li>
 
-  <li><hr class="dropdown-divider"></li>
+            {% if user.is_superuser %}
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center gap-2"
+                 href="{% url 'add_cars' %}">
+                <i class="bi bi-plus-circle"></i> Add Car
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item d-flex align-items-center gap-2"
+                 href="{% url 'add_brands' %}">
+                <i class="bi bi-tag"></i> Add Brand
+              </a>
+            </li>
+            {% endif %}
 
-          <li>
+            <li><hr class="dropdown-divider"></li>
+
+            <li>
               <a class="dropdown-item text-danger d-flex align-items-center gap-2"
-                href="{% url 'logout' %}">
-              <i class="bi bi-box-arrow-right"></i> Logout
+                 href="{% url 'logout' %}">
+                <i class="bi bi-box-arrow-right"></i> Logout
               </a>
-          </li>
+            </li>
 
-        </ul>
-
+          </ul>
         </div>
 
         {% else %}
 
         <!-- AUTH BUTTONS -->
         <a href="{% url 'login' %}"
-           class="btn btn-outline-primary btn-sm rounded-pill">
+           class="btn btn-nav-outline">
           Login
         </a>
         <a href="{% url 'signup' %}"
-           class="btn btn-primary btn-sm rounded-pill">
+           class="btn btn-nav-primary">
           Sign Up
         </a>
 

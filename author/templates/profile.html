@@ -1,47 +1,65 @@
 {% extends 'base.html' %}
+{% load static %}
 
-{% block title %}Profile{% endblock %}
+{% block title %}My Cars | Car Wale{% endblock %}
 
 {% block content %}
 
-<div class="container mt-5">
-    {% if bought_cars %}
-    <h2 class="text-center">Bought Cars:</h2>
-    <div class="row">
-        {% for car in bought_cars %}
-        <div class="col-md-6 mb-4">
-            <div class="card">
-                {% if car.image %}
-                <img style="height: 300px;object-fit: cover;" src="{{ car.image.url }}" alt="{{ car.name }} Image"
-                    class="img-thumbnail">
-                {% else %}
-                <!-- <p>No image available.</p> -->
-                <img style="height: 300px; object-fit: cover;" class="card-img-top" alt="No Image Available"></img>
-                {% endif %}
-                <div class="card-body">
-                    <h5 class="card-title">{{ car.name }}</h5>
-                    <p style="height: 100px;" class="card-text">{{ car.description }}</p>
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <p><strong>Brand:</strong> {{ car.brand.name }}</p>
-                            <!-- <p><strong>Quantity:</strong> {{ car.quantity }}</p> -->
-                            <p><strong>Price:</strong> ${{ car.price }}</p>
-                        </div>
-                        <div class="d-flex align-items-end">
-                            <a href="{% url 'car_detail' car.id %}" class="btn btn-primary">View Details</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        {% endfor %}
-    </div>
-    {% else %}
-    <div style="height: 70vh;" class="d-flex justify-content-center align-items-center">
-        <h1>No bought cars yet.</h1>
-    </div>
-
-    {% endif %}
+<div class="page-header">
+  <h3><i class="bi bi-bag-check me-2"></i> Purchased Cars</h3>
+  <p>Cars you've bought from Car Wale</p>
 </div>
 
+<div class="container pb-5">
+  <div class="row g-4">
+
+    {% for car in bought_cars %}
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <div class="car-card">
+
+        <div class="card-img-wrapper">
+          {% if car.image %}
+          <img src="{{ car.image.url }}" alt="{{ car.name }}">
+          {% else %}
+          <img src="{% static 'images/no-car.png' %}" alt="{{ car.name }}">
+          {% endif %}
+
+          <div class="card-img-badge">
+            <span class="badge" style="background: rgba(5,150,105,0.9); color: #fff;">
+              <i class="bi bi-check-circle me-1"></i> Purchased
+            </span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="card-brand">{{ car.brand.name }}</div>
+          <h6 class="card-title">{{ car.name }}</h6>
+
+          <div class="card-footer-custom">
+            <div class="card-price">
+              ₹ {{ car.price|floatformat:0 }}
+            </div>
+            <a href="{% url 'car_detail' car.id %}" class="btn btn-view">
+              View
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <div class="empty-state">
+        <div class="empty-icon">🛒</div>
+        <h5>No Cars Purchased Yet</h5>
+        <p>Start exploring our collection and find your dream car.</p>
+        <a href="{% url 'home' %}" class="btn gradient-btn mt-3">
+          <i class="bi bi-car-front me-1"></i> Browse Cars
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+</div>
 {% endblock %}

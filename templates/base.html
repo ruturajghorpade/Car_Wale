@@ -5,19 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- SEO -->
-    <meta name="description" content="Car Hub Market - Buy cars at best prices with EMI, wishlist and reviews.">
-    <meta name="keywords" content="cars, car showroom, buy car, car hub, emi cars">
-    <meta name="author" content="Car Hub Market">
+    <meta name="description" content="Car Wale — India's premium car marketplace. Explore, compare, and book test drives for your dream car.">
+    <meta name="keywords" content="cars, car showroom, buy car, car wale, car marketplace, test drive, compare cars">
+    <meta name="author" content="Car Wale">
 
     <title>{% block title %}Car Wale{% endblock %}</title>
 
     {% load static %}
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
@@ -34,8 +39,20 @@
     <!-- ================= NAVBAR ================= -->
     {% include 'navbar.html' %}
 
+    <!-- ================= MESSAGES ================= -->
+    {% if messages %}
+    <div class="container mt-3" style="position: relative; z-index: 1040;">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show text-center mx-auto" style="max-width: 600px;" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
     <!-- ================= PAGE CONTENT ================= -->
-    <main class="min-vh-100">
+    <main>
         {% block content %}{% endblock %}
     </main>
 
@@ -45,10 +62,33 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- Extra JS (page specific) -->
-    {% block extra_js %}{% endblock %}
+    <!-- Navbar scroll effect -->
+    <script>
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (navbar) {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // Auto-dismiss alerts after 4 seconds
+        document.querySelectorAll('.alert-dismissible').forEach(function(alert) {
+            setTimeout(function() {
+                var bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+                bsAlert.close();
+            }, 4000);
+        });
+    </script>
+
+    <!-- Live Search JS -->
     <script src="{% static 'js/live_search.js' %}"></script>
 
+    <!-- Extra JS (page specific) -->
+    {% block extra_js %}{% endblock %}
 
 </body>
 </html>

@@ -1,71 +1,64 @@
 {% extends 'base.html' %}
-
 {% load crispy_forms_tags %}
 
-{% block title %}Privary Settings{% endblock %}
+{% block title %}Account Settings | Car Wale{% endblock %}
 
 {% block content %}
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card">
-                <div class="card-body">
-                    <div>
-                        <!-- Display messages -->
-                        {% if messages %}
-                        {% for message in messages %}
-                        <div style="width: 50%; margin: auto;" class="alert alert-{{message.tags}} text-center"
-                            role="alert">
-                            {{message}}
-                        </div>
-                        {% endfor %}
-                        {% endif %}
-                    </div>
-                    <h1 class="text-center mb-4">Welcome to Your Profile</h1>
-                    <h2 class="text-center mb-4">Hello, {{ user }}</h2>
 
-                    <div class="text-center mb-3">
-                        <a href="{% url 'password_change' %}" class="btn btn-primary">Change Password</a>
-                    </div>
+<div class="page-header">
+  <h3><i class="bi bi-gear me-2"></i> Account Settings</h3>
+  <p>Manage your profile and security preferences</p>
+</div>
 
-                    <hr class="my-4">
+<div class="container pb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
 
-                    <div class="text-center mb-3">
-                        <a href="{% url 'password_change_without_old_password' %}" class="btn btn-secondary">Change
-                            Password without Old Password</a>
-                    </div>
-
-
-                    <!-- Add the form here -->
-                    <div class="mt-4">
-                        <!-- <form style="width: 80%; margin: auto;" action="" method="post" novalidate>
-                            {% csrf_token %}
-
-                            {% if form.non_field_errors %}
-                            {% for error in form.non_field_errors %}
-                            <p class="alert alert-danger text-center">{{ error }}</p>
-                            {% endfor %}
-                            {% endif %}
-
-                            {% for field in form %}
-                            <div class="mb-3">
-                                {{ field.label_tag }}
-                                {{ field }}
-                                {{ field.errors|striptags }}
-                            </div>
-                            {% endfor %}
-                            <div class="text-center">
-                                <input class="btn btn-warning" type="submit" value="Update">
-                            </div>
-                        </form> -->
-                        <div class="text-center">
-                            <a href="{% url 'edit_privacy_settings' %}" class="btn btn-warning">Update User Data</a>
-                        </div>
-                    </div>
-                    <!-- End of the form -->
-                </div>
-            </div>
+      <!-- Profile Card -->
+      <div class="settings-card fade-in mb-4">
+        <div class="settings-avatar">
+          {{ user.username|make_list|first|upper }}
         </div>
+        <h4>{{ user.get_full_name|default:user.username }}</h4>
+        <p class="settings-email">{{ user.email|default:"No email set" }}</p>
+
+        <div class="settings-action">
+          <a href="{% url 'edit_privacy_settings' %}" class="btn gradient-btn">
+            <i class="bi bi-pencil me-1"></i> Edit Profile
+          </a>
+
+          <a href="{% url 'profile' %}" class="btn btn-outline-primary">
+            <i class="bi bi-bag-check me-1"></i> My Purchased Cars
+          </a>
+
+          <a href="{% url 'wishlist' %}" class="btn btn-outline-danger">
+            <i class="bi bi-heart me-1"></i> My Wishlist
+          </a>
+
+          <a href="{% url 'my_test_drives' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-car-front me-1"></i> My Test Drives
+          </a>
+        </div>
+      </div>
+
+      <!-- Security Card -->
+      <div class="settings-card fade-in">
+        <h5 class="fw-bold mb-3">
+          <i class="bi bi-shield-lock me-2"></i> Security
+        </h5>
+
+        <div class="settings-action">
+          <a href="{% url 'password_change' %}" class="btn btn-outline-warning">
+            <i class="bi bi-key me-1"></i> Change Password
+          </a>
+
+          <a href="{% url 'password_change_without_old_password' %}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-repeat me-1"></i> Reset Password (No Old Password)
+          </a>
+        </div>
+      </div>
+
     </div>
+  </div>
 </div>
 {% endblock %}

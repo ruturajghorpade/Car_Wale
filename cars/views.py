@@ -298,7 +298,7 @@ def my_test_drives(request):
 
 @login_required
 def cancel_test_drive(request, drive_id):
-    drive = TestDrive.objects.get(id=drive_id, user=request.user)
+    drive = get_object_or_404(TestDrive, id=drive_id, user=request.user)
 
     if drive.status == 'Pending':
         drive.status = 'Cancelled'

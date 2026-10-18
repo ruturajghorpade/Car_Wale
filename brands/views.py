@@ -1,20 +1,25 @@
 from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 from . import forms
 
-# Create your views here.
 
+@login_required
 def add_brands(request):
-    if request.user.is_authenticated:
-        if request.method == 'POST':
-            form = forms.BrandForm(request.POST)
-            if form.is_valid():
-                # confusion
-                # form.instance.user = request.user
-                form.instance.author = request.user
-                form.save()
-                return redirect('home')
-        else:
-            form = forms.BrandForm()
-        return render(request, 'form.html', {'form': form, 'title': 'Add Brand', 'button_text': 'Add Brand', 'button_class': 'btn-success'})
-    else:
-        return redirect('login')
+    if not request.user.is_superuser:
+        messages.error(request, "Only admin can add brands.")
+        return redirect('home')
+
+    form = forms.BrandForm(request.POST or None)
+
+    if form.is_valid():
+        form.save()
+        messages.success(request, "Brand added successfully!")
+        return redirect('home')
+
+    return render(request, 'form.html', {
+        'form': form,
+        'title': 'Add Brand',
+        'button_text': 'Add Brand',
+        'button_class': 'btn-success'
+    })

@@ -1,103 +1,95 @@
 {% load static %}
 
-<footer class="bg-light border-top mt-5">
+<footer class="footer">
 
-  <div class="container py-5">
+  <div class="container">
     <div class="row gy-4">
 
       <!-- ================= ABOUT ================= -->
       <div class="col-lg-4 col-md-6">
-        <h5 class="fw-bold text-dark mb-3">
-          Car Hub Showroom
+        <h5>
+          <img src="{% static 'images/logo.svg' %}" alt="Car Wale" width="110" style="filter: brightness(0) invert(1);">
         </h5>
 
-        <p class="text-muted small">
-          Car Hub is your trusted online showroom offering the best prices,
+        <p>
+          Car Wale is your trusted online showroom offering the best prices,
           verified cars, and reliable customer support for a smooth buying experience.
         </p>
 
         <!-- SOCIAL ICONS -->
-        <div class="d-flex align-items-center gap-2 mt-3">
-          <a href="#" class="social-icon">
-            <img src="{% static 'images/facebook.png' %}" alt="Facebook" width="34">
+        <div class="social-icons">
+          <a href="#" class="social-icon" title="Facebook">
+            <i class="bi bi-facebook"></i>
           </a>
-          <a href="#" class="social-icon">
-            <img src="{% static 'images/instagram.png' %}" alt="Instagram" width="34">
+          <a href="#" class="social-icon" title="Instagram">
+            <i class="bi bi-instagram"></i>
           </a>
-          <a href="#" class="social-icon">
-            <img src="{% static 'images/whatsapp.png' %}" alt="WhatsApp" width="34">
+          <a href="#" class="social-icon" title="Twitter">
+            <i class="bi bi-twitter-x"></i>
           </a>
-          <a href="#" class="social-icon">
-            <img src="{% static 'images/youtube.png' %}" alt="YouTube" width="34">
+          <a href="#" class="social-icon" title="YouTube">
+            <i class="bi bi-youtube"></i>
           </a>
-          <a href="#" class="social-icon">
-            <img src="{% static 'images/linkedin.png' %}" alt="LinkedIn" width="34">
+          <a href="#" class="social-icon" title="LinkedIn">
+            <i class="bi bi-linkedin"></i>
           </a>
         </div>
       </div>
 
       <!-- ================= QUICK LINKS ================= -->
-      <div class="col-lg-4 col-md-6">
-        <h6 class="fw-bold text-dark mb-3">
-          Quick Links
-        </h6>
+      <div class="col-lg-2 col-md-6">
+        <h6>Explore</h6>
 
-        <ul class="list-unstyled small">
-          <li class="mb-2">
-            <a href="{% url 'home' %}" class="text-decoration-none text-dark footer-link">
-              Home
-            </a>
-          </li>
+        <ul class="footer-links">
+          <li><a href="{% url 'home' %}">Browse Cars</a></li>
+          <li><a href="{% url 'compare_cars' %}">Compare Cars</a></li>
+          <li><a href="{% url 'about' %}">About Us</a></li>
+        </ul>
+      </div>
 
-          <li class="mb-2">
-            <a href="{% url 'wishlist' %}" class="text-decoration-none text-dark footer-link">
-              Wishlist
-            </a>
-          </li>
+      <!-- ================= ACCOUNT ================= -->
+      <div class="col-lg-2 col-md-6">
+        <h6>Account</h6>
 
-          <li class="mb-2">
-            <a href="#" class="text-decoration-none text-dark footer-link">
-              Terms & Conditions
-            </a>
-          </li>
-
-          <li class="mb-2">
-            <a href="#" class="text-decoration-none text-dark footer-link">
-              Privacy Policy
-            </a>
-          </li>
+        <ul class="footer-links">
+          {% if user.is_authenticated %}
+          <li><a href="{% url 'profile' %}">My Profile</a></li>
+          <li><a href="{% url 'wishlist' %}">Wishlist</a></li>
+          <li><a href="{% url 'my_test_drives' %}">Test Drives</a></li>
+          {% else %}
+          <li><a href="{% url 'login' %}">Login</a></li>
+          <li><a href="{% url 'signup' %}">Sign Up</a></li>
+          {% endif %}
         </ul>
       </div>
 
       <!-- ================= CONTACT ================= -->
-      <div class="col-lg-4 col-md-12">
-        <h6 class="fw-bold text-dark mb-3">
-          Contact Us
-        </h6>
+      <div class="col-lg-4 col-md-6">
+        <h6>Contact Us</h6>
 
-        <p class="small mb-2">
-          📧 Email:
-          <a href="mailto:support@carhub.com" class="text-decoration-none text-dark">
-            support@carhub.com
-          </a>
-        </p>
-
-        <p class="small mb-2">
-          📞 Phone: +91 77091 76186
-        </p>
-
-        <p class="small mb-0">
-          📍 Baramati, Pune, Maharashtra
-        </p>
+        <ul class="footer-links">
+          <li>
+            <i class="bi bi-envelope me-2"></i>
+            <a href="mailto:support@carwale.com">support@carwale.com</a>
+          </li>
+          <li>
+            <i class="bi bi-telephone me-2"></i>
+            +91 77091 76186
+          </li>
+          <li>
+            <i class="bi bi-geo-alt me-2"></i>
+            Baramati, Pune, Maharashtra
+          </li>
+        </ul>
       </div>
 
     </div>
   </div>
 
   <!-- ================= BOTTOM BAR ================= -->
-  <div class="text-center text-white py-3 small"
-       style="background: linear-gradient(90deg, #0B4DA2, #6610f2);">
-    © {% now "Y" %} Car Hub Market. All rights reserved.
+  <div class="footer-bottom">
+    © {% now "Y" %} Car Wale. All rights reserved. Built with
+    <i class="bi bi-heart-fill text-danger"></i> in India.
   </div>
 
 </footer>

@@ -2,28 +2,57 @@
 
 {% for car in cars %}
 <div class="col-sm-6 col-md-4 col-lg-3">
-    <div class="card h-100 shadow-sm">
+  <div class="car-card">
 
-        {% if car.image %}
-        <img src="{{ car.image.url }}" class="card-img-top">
-        {% else %}
-        <img src="{% static 'images/no-car.png' %}" class="card-img-top">
+    <div class="card-img-wrapper">
+      {% if car.image %}
+      <img src="{{ car.image.url }}" alt="{{ car.name }}">
+      {% else %}
+      <img src="{% static 'images/no-car.png' %}" alt="{{ car.name }}">
+      {% endif %}
+
+      <div class="card-img-badge">
+        {% for fuel in car.fuel_types.all %}
+        {% if forloop.first %}
+        <span class="badge badge-fuel">{{ fuel.name }}</span>
         {% endif %}
-
-        <div class="card-body text-center">
-            <h6>{{ car.name }}</h6>
-            <p class="fw-bold text-primary">₹ {{ car.price }}</p>
-
-            <a href="{% url 'car_detail' car.id %}"
-               class="btn btn-sm btn-outline-primary rounded-pill">
-               View
-            </a>
-        </div>
-
+        {% endfor %}
+        <span class="badge badge-transmission">{{ car.transmission }}</span>
+      </div>
     </div>
+
+    <div class="card-body">
+      <div class="card-brand">{{ car.brand.name }}</div>
+      <h6 class="card-title">{{ car.name }}</h6>
+
+      <div class="card-rating">
+        <span class="stars">
+          {% for i in "12345" %}
+            {% if forloop.counter <= car.rating %}★{% else %}☆{% endif %}
+          {% endfor %}
+        </span>
+        <span class="rating-text">{{ car.rating|floatformat:1 }}</span>
+      </div>
+
+      <div class="card-footer-custom">
+        <div class="card-price">
+          ₹ {{ car.price|floatformat:0 }}
+          <small>Ex-showroom</small>
+        </div>
+        <a href="{% url 'car_detail' car.id %}" class="btn btn-view">
+          View
+        </a>
+      </div>
+    </div>
+
+  </div>
 </div>
 {% empty %}
-<div class="col-12 text-center">
-    <p class="text-muted">No cars found</p>
+<div class="col-12">
+  <div class="empty-state">
+    <div class="empty-icon">🚗</div>
+    <h5>No Cars Found</h5>
+    <p>Try adjusting your search or filters.</p>
+  </div>
 </div>
 {% endfor %}

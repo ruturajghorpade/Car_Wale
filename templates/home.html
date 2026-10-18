@@ -1,126 +1,163 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Car Wale{% endblock %}
+{% block title %}Car Wale — Find Your Dream Car{% endblock %}
 
 {% block content %}
 
-<!-- ================= HERO + FIND CAR ================= -->
+<!-- ================= HERO SECTION ================= -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center">
 
-<div class="container py-5 text-center hero-section fade-in">
+      <div class="col-lg-6 hero-content">
+        <div class="hero-badge">
+          <i class="bi bi-stars"></i> India's Trusted Car Marketplace
+        </div>
 
-    <div class="hero-img-wrapper">
-        <img src="{% static 'images/homeCar.png' %}"
-             class="img-fluid mb-4 hero-img">
+        <h1 class="hero-title">
+          Find Your
+          <span class="text-gradient">Dream Car</span>
+          Today
+        </h1>
+
+        <p class="hero-subtitle">
+          Explore the finest collection of cars from top brands.
+          Compare, book test drives, and drive home your perfect car.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#featured-cars" class="btn btn-hero-primary">
+            <i class="bi bi-car-front me-2"></i> Explore Cars
+          </a>
+          <a href="{% url 'compare_cars' %}" class="btn btn-hero-outline">
+            <i class="bi bi-arrow-left-right me-2"></i> Compare Cars
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-number">50+</div>
+            <div class="hero-stat-label">Car Models</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number">20+</div>
+            <div class="hero-stat-label">Top Brands</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-number">500+</div>
+            <div class="hero-stat-label">Happy Customers</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 text-center mt-5 mt-lg-0">
+        <div class="hero-img-wrapper">
+          <img src="{% static 'images/homeCar.png' %}"
+               class="hero-img"
+               alt="Featured Car">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= FEATURED CARS ================= -->
+<section class="py-5" id="featured-cars">
+  <div class="container">
+
+    <div class="section-header">
+      <span class="section-badge">
+        <i class="bi bi-fire me-1"></i> Featured Collection
+      </span>
+      <h2>Explore Our Cars</h2>
+      <p>Handpicked cars from top brands at the best prices</p>
     </div>
 
-    <h2 class="fw-bold hero-title">Find Your Right Car 🚗</h2>
-    <p class="text-muted hero-subtitle">
-        Best prices • Trusted dealers • Easy buying
-    </p>
-
-
-<!-- ================= CAR LIST ================= -->
-<div class="container pb-5">
     <div class="row g-4" id="carList">
+      {% for car in cars %}
+      <div class="col-sm-6 col-md-4 col-lg-3">
+        <div class="car-card">
 
-        {% for car in cars %}
-        <div class="col-sm-6 col-md-4 col-lg-3">
-            <div class="card h-100 shadow-sm">
+          <!-- Image -->
+          <div class="card-img-wrapper">
+            {% if car.image %}
+            <img src="{{ car.image.url }}" alt="{{ car.name }}">
+            {% else %}
+            <img src="{% static 'images/no-car.png' %}" alt="{{ car.name }}">
+            {% endif %}
 
-                {% if car.image %}
-                <img src="{{ car.image.url }}" class="card-img-top">
-                {% else %}
-                <img src="{% static 'images/no-car.png' %}" class="card-img-top">
-                {% endif %}
-
-                <div class="card-body text-center">
-                    <h6 class="card-title">{{ car.name }}</h6>
-
-                    <div class="text-warning mb-1">
-                        ★ {{ car.rating }} <small class="text-muted">/ 5</small>
-                    </div>
-
-                    <p class="fw-bold text-primary">₹ {{ car.price }}</p>
-
-                    <div class="d-flex justify-content-center gap-2">
-                        <a href="{% url 'car_detail' car.id %}"
-                           class="btn btn-sm btn-outline-primary rounded-pill">
-                            View
-                        </a>
-
-                        {% if user.is_authenticated %}
-                        <a href="{% url 'add_to_wishlist' car.id %}"
-                           class="btn btn-sm btn-outline-danger rounded-pill">
-                            ❤️
-                        </a>
-                        {% endif %}
-                    </div>
-                </div>
-
+            <!-- Badges -->
+            <div class="card-img-badge">
+              {% for fuel in car.fuel_types.all %}
+              {% if forloop.first %}
+              <span class="badge badge-fuel">{{ fuel.name }}</span>
+              {% endif %}
+              {% endfor %}
+              <span class="badge badge-transmission">{{ car.transmission }}</span>
             </div>
+
+            <!-- Wishlist button -->
+            {% if user.is_authenticated %}
+            <a href="{% url 'add_to_wishlist' car.id %}" class="card-img-wishlist" title="Add to Wishlist">
+              <i class="bi bi-heart-fill"></i>
+            </a>
+            {% endif %}
+          </div>
+
+          <!-- Body -->
+          <div class="card-body">
+            <div class="card-brand">{{ car.brand.name }}</div>
+            <h6 class="card-title">{{ car.name }}</h6>
+
+            <!-- Specs -->
+            <div class="card-specs">
+              <span class="spec-item">
+                <i class="bi bi-speedometer2"></i> {{ car.mileage }}
+              </span>
+              <span class="spec-item">
+                <i class="bi bi-people"></i> {{ car.seating }} Seats
+              </span>
+            </div>
+
+            <!-- Rating -->
+            <div class="card-rating">
+              <span class="stars">
+                {% for i in "12345" %}
+                  {% if forloop.counter <= car.rating %}★{% else %}☆{% endif %}
+                {% endfor %}
+              </span>
+              <span class="rating-text">{{ car.rating|floatformat:1 }}</span>
+            </div>
+
+            <!-- Price + View -->
+            <div class="card-footer-custom">
+              <div class="card-price">
+                ₹ {{ car.price|floatformat:0 }}
+                <small>Ex-showroom</small>
+              </div>
+              <a href="{% url 'car_detail' car.id %}" class="btn btn-view">
+                View
+              </a>
+            </div>
+          </div>
+
         </div>
-        {% empty %}
-        <div class="col-12 text-center text-muted">
-            No cars found
+      </div>
+      {% empty %}
+      <div class="col-12">
+        <div class="empty-state">
+          <div class="empty-icon">🚗</div>
+          <h5>No Cars Found</h5>
+          <p>Try adjusting your search or filters to find what you're looking for.</p>
         </div>
-        {% endfor %}
+      </div>
+      {% endfor %}
     </div>
-</div>
-</div>
-<!-- ================= LIVE SEARCH JS ================= -->
-<script>
-const input = document.getElementById("searchInput");
-const box = document.getElementById("suggestionBox");
 
-input.addEventListener("input", () => {
-    const query = input.value.trim();
-
-    if (query.length < 2) {
-        box.classList.add("d-none");
-        box.innerHTML = "";
-        return;
-    }
-
-    fetch(`/search-suggestions/?q=${query}`)
-        .then(res => res.json())    
-        .then(data => {
-            box.innerHTML = "";
-            if (data.length === 0) {
-                box.classList.add("d-none");
-                return;
-            }
-            data.forEach(name => {
-                const li = document.createElement("li");
-                li.className = "list-group-item list-group-item-action";
-                li.innerText = name;
-                li.onclick = () => {
-                    input.value = name;
-                    box.classList.add("d-none");
-                };
-                box.appendChild(li);
-            });
-            box.classList.remove("d-none");
-        });
-});
-</script>
+  </div>
+</section>
 
 {% endblock %}
-
-<script>
-const form = document.getElementById("filterForm");
-
-form.addEventListener("change", function () {
-    const formData = new FormData(form);
-    const params = new URLSearchParams(formData);
-
-    fetch(`/?${params}`, {
-        headers: { "X-Requested-With": "XMLHttpRequest" }
-    })
-    .then(res => res.text())
-    .then(html => {
-        document.getElementById("carList").innerHTML = html;
-    });
-});
-</script>
-

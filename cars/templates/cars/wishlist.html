@@ -1,66 +1,75 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}My Wishlist | Car Hub{% endblock %}
+{% block title %}My Wishlist | Car Wale{% endblock %}
 
 {% block content %}
-<div class="container mt-5 pb-5">
 
-    <h3 class="fw-bold mt-4 text-center">
-        ❤️ My Wishlist
-    </h3>
+<div class="page-header">
+  <h3><i class="bi bi-heart-fill text-danger me-2"></i> My Wishlist</h3>
+  <p>Cars you've saved for later</p>
+</div>
 
-    <div class="row g-4">
+<div class="container pb-5">
+  <div class="row g-4">
 
-        {% for item in items %}
-        <div class="col-md-4">
+    {% for item in items %}
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <div class="car-card">
 
-            <div class="card h-100 shadow-sm">
+        <div class="card-img-wrapper">
+          {% if item.car.image %}
+          <img src="{{ item.car.image.url }}" alt="{{ item.car.name }}">
+          {% else %}
+          <img src="{% static 'images/no-car.png' %}" alt="No Image">
+          {% endif %}
 
-                {% if item.car.image %}
-                <img src="{{ item.car.image.url }}"
-                     class="card-img-top"
-                     alt="{{ item.car.name }}">
-                {% else %}
-                <img src="{% static 'images/no-car.png' %}"
-                     class="card-img-top"
-                     alt="No Image">
-                {% endif %}
+          <a href="{% url 'remove_from_wishlist' item.car.id %}"
+             class="card-img-wishlist active"
+             title="Remove from Wishlist">
+            <i class="bi bi-heart-fill"></i>
+          </a>
+        </div>
 
-                <div class="card-body text-center">
-                    <h6 class="fw-bold">
-                        {{ item.car.name }}
-                    </h6>
+        <div class="card-body">
+          <div class="card-brand">{{ item.car.brand.name }}</div>
+          <h6 class="card-title">{{ item.car.name }}</h6>
 
-                    <p class="text-success fw-semibold">
-                        ₹ {{ item.car.price }}
-                    </p>
+          <div class="card-rating">
+            <span class="stars">
+              {% for i in "12345" %}
+                {% if forloop.counter <= item.car.rating %}★{% else %}☆{% endif %}
+              {% endfor %}
+            </span>
+            <span class="rating-text">{{ item.car.rating|floatformat:1 }}</span>
+          </div>
 
-                    <div class="d-flex justify-content-center gap-2">
-                        <a href="{% url 'car_detail' item.car.id %}"
-                           class="btn btn-sm btn-outline-primary">
-                           View
-                        </a>
-
-                        <a href="{% url 'remove_from_wishlist' item.car.id %}"
-                           class="btn btn-sm btn-outline-danger">
-                           Remove
-                        </a>
-                    </div>
-                </div>
-
+          <div class="card-footer-custom">
+            <div class="card-price">
+              ₹ {{ item.car.price|floatformat:0 }}
+              <small>Ex-showroom</small>
             </div>
+            <a href="{% url 'car_detail' item.car.id %}" class="btn btn-view">
+              View
+            </a>
+          </div>
         </div>
 
-        {% empty %}
-        <div class="col-12 text-center">
-            <p class="text-muted">
-                Your wishlist is empty ❤️
-            </p>
-        </div>
-        {% endfor %}
-
+      </div>
     </div>
+    {% empty %}
+    <div class="col-12">
+      <div class="empty-state">
+        <div class="empty-icon">❤️</div>
+        <h5>Your Wishlist is Empty</h5>
+        <p>Start exploring cars and add your favorites to the wishlist.</p>
+        <a href="{% url 'home' %}" class="btn gradient-btn mt-3">
+          <i class="bi bi-car-front me-1"></i> Browse Cars
+        </a>
+      </div>
+    </div>
+    {% endfor %}
 
+  </div>
 </div>
 {% endblock %}
