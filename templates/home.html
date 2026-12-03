@@ -60,17 +60,16 @@
 <section class="py-5" id="featured-cars">
   <div class="container">
 
-    <div class="section-header">
+    <!-- <div class="section-header">
       <span class="section-badge">
         <i class="bi bi-fire me-1"></i> Featured Collection
       </span>
-      <h2>Explore Our Cars</h2>
-      <p>Handpicked cars from top brands at the best prices</p>
-    </div>
+
+    </div> -->
 
     <div class="row g-4" id="carList">
       {% for car in cars %}
-      <div class="col-sm-6 col-md-4 col-lg-3">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
         <div class="car-card">
 
           <!-- Image -->
@@ -129,7 +128,7 @@
                 <small>Ex-showroom</small>
               </div>
               <a href="{% url 'car_detail' car.id %}" class="btn btn-view">
-                View
+                View Details
               </a>
             </div>
           </div>

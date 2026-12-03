@@ -1,7 +1,7 @@
 {% load static %}
 
 {% for car in cars %}
-<div class="col-sm-6 col-md-4 col-lg-3">
+<div class="col-12 col-sm-6 col-md-4 col-lg-3">
   <div class="car-card">
 
     <div class="card-img-wrapper">
@@ -40,7 +40,7 @@
           <small>Ex-showroom</small>
         </div>
         <a href="{% url 'car_detail' car.id %}" class="btn btn-view">
-          View
+          View Details
         </a>
       </div>
     </div>
