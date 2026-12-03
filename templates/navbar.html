@@ -17,7 +17,7 @@
     <div class="collapse navbar-collapse" id="navbarNav">
 
       <!-- ================= LEFT MENU ================= -->
-      <ul class="navbar-nav me-lg-4 gap-lg-1 align-items-lg-center">
+      <ul class="navbar-nav me-lg-3 gap-lg-1 align-items-lg-center flex-shrink-0">
         <li class="nav-item">
           <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'home' %}">
             <i class="bi bi-house-door me-1"></i> Home
@@ -45,12 +45,12 @@
       </form>
 
       <!-- ================= RIGHT SIDE ================= -->
-      <div class="d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0 flex-wrap">
+      <div class="navbar-actions d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0 flex-wrap flex-lg-nowrap">
 
         <!-- ⛽ FUEL FILTER -->
-        <form method="get" action="{% url 'home' %}">
-          <select name="fuel" class="form-select nav-filter-select" onchange="this.form.submit()">
-            <option value="">⛽ Fuel</option>
+        <form method="get" action="{% url 'home' %}" class="navbar-filter-form">
+          <select name="fuel" class="form-select nav-filter-select" aria-label="Filter by fuel" onchange="this.form.submit()">
+            <option value="">Fuel</option>
             <option value="Petrol" {% if request.GET.fuel == "Petrol" %}selected{% endif %}>Petrol</option>
             <option value="Diesel" {% if request.GET.fuel == "Diesel" %}selected{% endif %}>Diesel</option>
             <option value="CNG" {% if request.GET.fuel == "CNG" %}selected{% endif %}>CNG</option>
@@ -59,9 +59,9 @@
         </form>
 
         <!-- 🔽 SORT -->
-        <form method="get" action="{% url 'home' %}">
-          <select name="sort" class="form-select nav-filter-select" onchange="this.form.submit()">
-            <option value="">↕️ Sort</option>
+        <form method="get" action="{% url 'home' %}" class="navbar-filter-form">
+          <select name="sort" class="form-select nav-filter-select" aria-label="Sort cars" onchange="this.form.submit()">
+            <option value="">Sort</option>
             <option value="price_low" {% if request.GET.sort == "price_low" %}selected{% endif %}>
               Price: Low → High
             </option>
